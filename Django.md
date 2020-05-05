@@ -32,7 +32,7 @@ django-admin startapp <project_name>
 
 ### "Home" App
 
-In `home/view.py`
+In `home/view.py` (provided that django-admin startapp was ran)
 
 ```python
 from django.shortcuts import render
@@ -160,3 +160,44 @@ In child template
   {% for post in posts %}
 {% endblock content %}
 ...
+```
+
+
+***
+
+# Static Content (CSS, Javascript, etc)
+
+## Create static folder
+
+In `<app>/` create new folder `static`
+In `<app>/static/` create new folder `<app>`
+In `<app>/static/<app>/` create static files
+
+## Load Static folder and link static resource
+
+In `<app>/templates/<app>/<template>.html`
+
+```
+{% load static %}
+<!DOCTYPE html>
+...
+<head>
+  <link rel="stylesheet" type="text/css" href="{% static '<app>/<style>.css'}"
+</head>
+
+```
+
+# Adding Site-wide URL links to pages
+
+Given `links.py`:
+
+```python
+urlpatterns = [
+  path('', views.<page>, name='<page-name>')
+]
+```
+
+In `<template>.html`
+```
+<a href="{% url '<page-name> %}"
+```
