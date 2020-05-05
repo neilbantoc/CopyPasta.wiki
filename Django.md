@@ -25,9 +25,11 @@ django-admin startapp <project_name>
 
 # Views and Url mapping
 
-## Create a "Home" page
+## Create a "Home" page within a "Home" app
 
-In `view.py`
+### "Home" App
+
+In `home/view.py`
 
 ```python
 from django.shortcuts import render
@@ -37,12 +39,26 @@ def home(request):
   return HttpResponse('<h1>Home</h1>')
 ```
 
-In `urls.py` (create if N/A)
+In `home/urls.py` (create if N/A)
 ```python
 from django.urls import path
 from . import views
 
 urlpatterns = [
-  path('home/', views.home, name='home')
+  path('', views.home, name='home')
+]
+```
+
+### Root Project
+
+In `<project>/urls.py`
+```python
+from django.contrib import admin
+from django.urls import path, include
+
+
+urlpatterns = [
+  path('admin/', admin.site.urls)
+  path('home/', include('blogs.urls'))
 ]
 ```
