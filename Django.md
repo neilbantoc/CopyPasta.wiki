@@ -23,6 +23,9 @@ python manage.py runserver
 django-admin startapp <project_name>
 ```
 
+
+
+***
 # Views and Url mapping
 
 ## Create a "Home" page within a "Home" app
@@ -62,3 +65,98 @@ urlpatterns = [
   path('home/', include('blogs.urls'))
 ]
 ```
+
+
+***
+# Templates
+
+## Create `<app>/templates/<app>/<template>.html` <- Important
+
+```html
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <h1>Hello</h1>
+    </body>
+</html>
+```
+
+## Install app to main project
+
+Copy class name from `<app>/apps.py`
+
+```python
+from django.apps import AppConfig
+
+class <App>Config(AppConfig): // copy `<App>Config`
+  name = 'home'
+```
+
+## Install app to project
+
+In `<project>/settings.py`:
+
+```python
+...
+
+INSTALLED_APPS = [
+  '<app>.apps.<AppConfig>',
+]
+
+## Invoke Render
+
+In `<app>/views.py`
+
+def <page>(request):
+  return render(request, '<app>/<template>.html') 
+```
+
+***
+
+# Passing data to templates
+
+## Pass data to template from views
+
+In `<app>/views.py`
+
+```python
+def <page>(request)
+  return render(request, '<app>/<template>.html')
+```
+
+## Add code blocks in html template
+
+```
+<head>
+  {% if title %}
+  <title> Home - {{ title }}</title>
+  {% else %}
+  <title> Home </title>
+  {% endif %}
+</head>
+<body>
+  {% for post in posts %}
+    <h1>{{ post.title }}</h1>
+  {% endfor %}
+</body>
+```
+
+# Template Inheritance using blocks
+
+In base template
+```
+<body>
+  {% block content %}{% endblock %}
+</body>
+```
+
+In child template
+```
+{% extends "<app>/<template.html>" %}
+{% block content %}
+  {% for post in posts %}
+{% endblock content %}
+...
