@@ -201,3 +201,15 @@ In `<template>.html`
 ```
 <a href="{% url '<page-name> %}"
 ```
+
+# Models
+
+## Create models.py in App
+
+```python
+from django.db import models
+
+class Tweet(models.Model):
+  content = models.TextField()
+  image = models.FileField(upload_to=images/', blank=True, null=True)
+```
